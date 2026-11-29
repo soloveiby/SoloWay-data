@@ -22,6 +22,8 @@
   "end": "2026-12-26"
  },
  "everyHours": 6,
+ "fetchAttempts": 2,
+ "fetchTimeoutSeconds": 15,
  "mastersLink": "<a[^>]+href=\"/images/timetable/(?P<file>(?:magistr|timatable|timetable_magistr)[A-Za-z0-9_\\-]*)\\.pdf\"[^>]*>(?P<text>.*?)</a>",
  "mastersPattern": "/images/timetable/{name}.pdf"
 }

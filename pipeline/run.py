@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 import time as _time
@@ -22,6 +23,7 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -32,12 +34,12 @@ UA = "SoloWay-schedule-bot (+https://github.com/soloveiby/SoloWay-data)"
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]
 
 
-def fetch(url: str, tries: int = 4) -> bytes:
+def fetch(url: str, tries: int = 4, *, timeout: int = 90) -> bytes:
     """Сайты вузов бывают медленными: несколько попыток с растущей паузой."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(req, timeout=90) as r:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read()
         except Exception:
             if attempt == tries - 1: raise
@@ -343,11 +345,9 @@ def run_bseu(cfg: dict, offline: bool) -> list[str]:
 # ───────────────────────── PDF-сетка на семестр (ФМО БГУ) ─────────────────────────
 
 def run_week_grid(cfg: dict, offline: bool) -> list[str]:
-    from adapters import pdf_week_grid as W
-    from adapters.pdf_daily_grid import Vocabulary, feed_pdf
     sid = cfg["id"]
     state = ROOT / "state" / sid
-    pdf_dir = state / "pdf"; pdf_dir.mkdir(parents=True, exist_ok=True)
+    pdf_dir = state / "pdf"
     meta_path = state / "meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
     log: list[str] = []
@@ -355,10 +355,14 @@ def run_week_grid(cfg: dict, offline: bool) -> list[str]:
     last = meta.get("lastRun")
     if not offline and last and (now - datetime.fromisoformat(last)).total_seconds() < cfg.get("everyHours", 6) * 3600:
         return []
-    def download():
+
+    def fetch_pdf_source(url: str) -> bytes:
+        return fetch(url, tries=cfg.get("fetchAttempts", 4), timeout=cfg.get("fetchTimeoutSeconds", 90))
+
+    def download(pending: Path) -> None:
         # магистратура: файлы и названия программ берём из ссылок на странице факультета
         if cfg.get("mastersLink"):
-            page = fetch(cfg["page"]).decode("utf-8", "replace")
+            page = fetch_pdf_source(cfg["page"]).decode("utf-8", "replace")
             labels = {}
             for m in re.finditer(cfg["mastersLink"], page):
                 text = re.sub(r"<[^>]+>|&nbsp;", " ", m.group("text"))
@@ -371,31 +375,76 @@ def run_week_grid(cfg: dict, offline: bool) -> list[str]:
                     label = (pr.group(1) if pr else (spec.group(1) if spec else text))
                     label = re.sub(r"\s*,?\s*\([^()]*(?:Semester|Academic)[^()]*\)?", "", label).strip(" ,.") + " (EN)"
                 labels[m.group("file")] = label[:80]
+            if not labels:
+                raise ValueError("на странице расписания не найдены ссылки на PDF магистратуры")
             meta["masters"] = labels
         files_all = list(cfg["files"]) + list(meta.get("masters", {}))
         # PDF лежат по постоянным адресам и перезаливаются — сверяем содержимое
         for name in files_all:
             url = cfg["base"] + (cfg["pattern"].format(name=name) if name in cfg["files"] else cfg["mastersPattern"].format(name=name))
-            data = fetch(url)
+            data = fetch_pdf_source(url)
             sha = hashlib.sha256(data).hexdigest()
-            if meta.get("sha", {}).get(name) != sha:
-                (pdf_dir / f"{name}.pdf").write_bytes(data)
+            filename = f"{name}.pdf"
+            if meta.get("sha", {}).get(name) != sha or not (pdf_dir / filename).is_file():
+                (pending / filename).write_bytes(data)
                 meta.setdefault("sha", {})[name] = sha
                 log.append(f"{sid}: обновлён {name}")
             _time.sleep(1)
-        meta["lastRun"] = now.isoformat()
-        dump(meta_path, meta)
-    if not offline:
+
+    out = ROOT / "feeds" / sid
+    old = json.loads((out / "index.json").read_text(encoding="utf-8")) if (out / "index.json").exists() else {}
+    with TemporaryDirectory() as pending_dir:
+        pending = Path(pending_dir)
+
+        def pdf_path(name: str) -> Path:
+            new_pdf = pending / f"{name}.pdf"
+            return new_pdf if new_pdf.is_file() else pdf_dir / new_pdf.name
+
         try:
-            network(sid, meta_path, download)
-        except Unreachable as e:
-            log.append(f"⚠ {e}")
-        meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else meta
-    masters = meta.get("masters", {})
-    files = [pdf_dir / f"{n}.pdf" for n in cfg["files"] if (pdf_dir / f"{n}.pdf").exists()]
-    mfiles = [(pdf_dir / f"{n}.pdf", label) for n, label in masters.items() if (pdf_dir / f"{n}.pdf").exists()]
+            if not offline:
+                download(pending)
+            jobs = [(pdf_path(name), None, "") for name in cfg["files"]]
+            jobs += [(pdf_path(name), label, "m") for name, label in meta.get("masters", {}).items()]
+            if offline:
+                jobs = [job for job in jobs if job[0].is_file()]
+            feeds, courses = build_week_grid(cfg, jobs)
+        except Exception as exc:
+            if offline:
+                raise
+            last_ok = meta.get("lastOk")
+            last_download = datetime.fromisoformat(last_ok).strftime("%d.%m.%Y %H:%M %Z") if last_ok else "ещё не было"
+            message = f"{sid}: не удалось обновить расписание ({exc}). Последняя успешная загрузка: {last_download}."
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                return [f"::warning::{escaped}"]
+            return [f"⚠ {message}"]
+
+        # Сохраняем только после проверки всех PDF и сборки всех курсов.
+        if not offline:
+            pdf_dir.mkdir(parents=True, exist_ok=True)
+            for pdf in pending.iterdir():
+                (pdf_dir / pdf.name).write_bytes(pdf.read_bytes())
+        for course, feed in feeds.items():
+            if dump(out / f"{course}.json", feed, compact=True):
+                log.append(f"{sid}: {course} курс — файл обновлён")
+        index = {"format": "soloweek-feed", "version": 1, "id": sid, "courses": courses}
+        index["updatedAt"] = old.get("updatedAt") if not log and old.get("courses") == courses else now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        dump(out / "index.json", index)
+        if not offline:
+            meta["lastRun"] = now.isoformat()
+            meta["lastOk"] = datetime.now(timezone.utc).isoformat()
+            dump(meta_path, meta)
+    return log
+
+
+def build_week_grid(cfg: dict, jobs: list[tuple[Path, str | None, str]]) -> tuple[dict, list]:
+    from adapters import pdf_week_grid as W
+
+    if not jobs:
+        raise ValueError("нет PDF расписания")
     vocab = Vocabulary()
-    for f in files + [m[0] for m in mfiles]: feed_pdf(str(f), vocab)
+    for path, _, _ in jobs:
+        feed_pdf(str(path), vocab)
     start, end = date.fromisoformat(cfg["semester"]["start"]), date.fromisoformat(cfg["semester"]["end"])
     def d(dm):
         """(день, месяц) → дата в этом семестре; кривые («12.50» — это время) — None."""
@@ -404,15 +453,17 @@ def run_week_grid(cfg: dict, offline: bool) -> list[str]:
         try: return date(y, dm[1], dm[0])
         except ValueError: return None
     by_course: dict[str, dict[str, dict]] = {}
-    jobs = [(f, None, "") for f in files] + [(f, label, "m") for f, label in mfiles]
     for f, single, prefix in jobs:
-        for c in W.parse_pdf(str(f), vocab, single=single):
+        parsed = W.parse_pdf(str(f), vocab, single=single)
+        if not any(course.lessons for course in parsed):
+            raise ValueError(f"в {f.name} не найдено занятий")
+        for c in parsed:
             groups = by_course.setdefault(f"{prefix}{c.number}", {})
             for g in c.groups:
                 groups.setdefault(g, {"spec": c.specialty, "lessons": []})
             for l in c.lessons:
                 groups.setdefault(l.group, {"spec": c.specialty, "lessons": []})["lessons"].append(l)
-    out = ROOT / "feeds" / sid
+    feeds = {}
     courses = []
     for course, groups in sorted(by_course.items(), key=lambda kv: (kv[0].startswith("m"), kv[0])):
         names = sorted(groups, key=lambda g: (int(re.search(r"\d+", g).group(0)) if re.match(r"Группа", g) else 999, g))
@@ -442,15 +493,10 @@ def run_week_grid(cfg: dict, offline: bool) -> list[str]:
                 days.append({"date": day.isoformat(), "lessons": per})
             weeks.append({"title": week_title([monday, monday + timedelta(days=5)]), "groups": glist, "days": days})
             monday += timedelta(weeks=1)
-        if dump(out / f"{course}.json", {"format": "soloweek-schedule", "version": 1, "weeks": weeks}, compact=True):
-            log.append(f"{sid}: {course} курс — файл обновлён")
+        feeds[course] = {"format": "soloweek-schedule", "version": 1, "weeks": weeks}
         title = f"Магистратура · {course[1:]} курс" if course.startswith("m") else f"{course} курс"
-        courses.append({"name": title, "id": f"{sid}/{course}", "groups": len(names)})
-    old = json.loads((out / "index.json").read_text(encoding="utf-8")) if (out / "index.json").exists() else {}
-    index = {"format": "soloweek-feed", "version": 1, "id": sid, "courses": courses}
-    index["updatedAt"] = old.get("updatedAt") if not log and old.get("courses") == courses else now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    dump(out / "index.json", index)
-    return log
+        courses.append({"name": title, "id": f"{cfg['id']}/{course}", "groups": len(names)})
+    return feeds, courses
 
 
 # ───────────────────────── HTML-таблица на группу (мехмат БГУ) ─────────────────────────
