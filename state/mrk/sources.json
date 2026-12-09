@@ -72,7 +72,11 @@
   "sha": "1f6c62dd64438af1168a19b8117f2babbb2509ef517077e317269f266657d0e3"
  },
  "2026-12-09": {
-  "url": "https://mrk.bsuir.by/mediafiles/schedule/09.12.2026-f512f6a4-e24e-4679-a327-fec49a97eabe.pdf",
-  "sha": "59e0a4d6b7db5f9c4795828bd9d936d20f9730d005a4fde6f54712c0886cb233"
+  "url": "https://mrk.bsuir.by/mediafiles/schedule/09.12.2026-746d0979-5b2c-4c59-9026-146b0c78b6d8.pdf",
+  "sha": "4f453d33f2e181a35b0e16f4b463e605c5f768daef89197154c2fa9c96ee6d5d"
+ },
+ "2026-12-10": {
+  "url": "https://mrk.bsuir.by/mediafiles/schedule/10.12.2026-24cd53e5-1dd3-4086-ba64-76933546dfe8.pdf",
+  "sha": "4cdfef0ba2466ec8c9d2b11ff4129a2d1137aa3f37b7e491bcdaf5ee652a869f"
  }
 }
