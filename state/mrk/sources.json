@@ -1,8 +1,4 @@
 {
- "2026-11-21": {
-  "url": "https://mrk.bsuir.by/mediafiles/schedule/21.11.2026-00ab8b89-bfa8-47ce-b77c-26effa6c50d2.pdf",
-  "sha": "3db0410dcf29745542f669a2e41794405da0b637390fa5e0a39817c44b2ab126"
- },
  "2026-11-23": {
   "url": "https://mrk.bsuir.by/mediafiles/schedule/23.11.2026-358bc5f1-431c-4750-a446-560d142ea7b1.pdf",
   "sha": "f3e6dd89ad687f5884390f4f767b379dff31df09fbc2837251e34c3463d5579f"
@@ -74,5 +70,9 @@
  "2026-12-12": {
   "url": "https://mrk.bsuir.by/mediafiles/schedule/12.12.2026-dab75deb-5b51-4f2d-8501-212663e40649.pdf",
   "sha": "440f579c8a7a18520cdbac5bf72694ea871f3602f7abe469d4c244ac2bff7282"
+ },
+ "2026-12-14": {
+  "url": "https://mrk.bsuir.by/mediafiles/schedule/14.12.2026-726b71b3-d9ed-4681-b606-09922de6ac19.pdf",
+  "sha": "c27ea3d24e6d913df6c312ed0f28cd869057324bbab3efb0e645219c0ce016f2"
  }
 }
