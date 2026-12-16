@@ -2,47 +2,47 @@
  "pages": {
   "1-1-gruppa": {
    "course": 1,
-   "sha": "db74a0428b324349fa01a9d63ce369af4eda50b1c24d76b45dffcff40f7a5e81"
+   "sha": "bb7c7bf034a8eb78fcbef9182c7e443f75a26fc0e67454d75542b4a8f0201e7d"
   },
   "1-2-gruppa": {
    "course": 1,
-   "sha": "aa20813601754c9fbfae48be9d9d6ad3027d51d089f5b20b4a01c4b3a086fe50"
+   "sha": "67c55facf796b4b10ac3b9aae0a112ef5273db3c6804464e4d42a884e809606a"
   },
   "1-3-gruppa": {
    "course": 1,
-   "sha": "8b3e3ea58b054a9f48dc83369202d38e29ef62e2bc4ece81ac9b5f835d813542"
+   "sha": "97da3df2c686bc219bde0653f71634c7f9cd5550f4f0a7bb85a568f833fbfa0e"
   },
   "1-4-gruppa": {
    "course": 1,
-   "sha": "2fa38e584704b46996418f17e618dd5bc59ae81648b55c5f93301525cff25a62"
+   "sha": "088a44e4eaf542627ccbcaf49ca504c2a11019755619e1ea54bcca29d0ed4cf5"
   },
   "1-5-gruppa": {
    "course": 1,
-   "sha": "2ec35c606b5d00846df745736d94fe66e9004b6099cdc8ebcc712e15bcf2dbf6"
+   "sha": "bc92d66a4e79690fa2a29d534df1846dc1f9c1f2614f9abfab0bb703ba464769"
   },
   "1-6-gruppa": {
    "course": 1,
-   "sha": "a0ee197ffddf425bff62295be0b849e5ff2c81348fd2d0c2a7e2e9ab667a23eb"
+   "sha": "6dfa0f3e8cf257e4ab6b523e34f4b2fc1c21246043d37c04f439020e24a71f55"
   },
   "1-7-gruppa": {
    "course": 1,
-   "sha": "9d63871d486d895e64dd23a075bcabbfc7c1cb5b37741dc9faca7fa7c1335f0c"
+   "sha": "b4d747be4ed158a9d93847836549bcfa4f71f4becaec09c67a0293bc3b8c8c93"
   },
   "1-8-gruppa": {
    "course": 1,
-   "sha": "c6ca00436835fa05fa0ce63f67c53eb32abd0083072620949527034557778df5"
+   "sha": "136549a7f1df65c21f45fa65de61e514d2b52f65e14cd943432dad4fd90bdfb1"
   },
   "1-9-gruppa": {
    "course": 1,
-   "sha": "8f2475f682e009c2058c55e4724bf67380b0da3212f2143303417f5005a25edf"
+   "sha": "144e3bc8e6eefb7b82a6a4217bebbd988348f123c8c60c753acd6a821ff9fb6e"
   },
   "1-10-gruppa": {
    "course": 1,
-   "sha": "2e5b58a35b9034f9b03d40bbd336fc5a318b7bd97ca0157126b9348c490434f0"
+   "sha": "6cf5f6647d40b9f13890276bfd70b732cdc298b82e60ec97cb0af50ebe7442b9"
   },
   "1-11-gruppa": {
    "course": 1,
-   "sha": "907982df2072fab6c08915336e7f5e0c95a11f4845e051aedbf8ed32479d4738"
+   "sha": "cdb917e478cd789cadeb245bb81df7e27c508d7836a3231d34e029923cd3f04c"
   },
   "1-vf": {
    "course": 1,
@@ -50,51 +50,51 @@
   },
   "2-1-gruppa": {
    "course": 2,
-   "sha": "33e3cdbde3253ab9bb20471a13ddfa3d6f724246dd4d7d29343e18d14ff0ed03"
+   "sha": "cb17805f27fe030f535e2755622fca03a18d8005ceede3111d643d0090f71752"
   },
   "2-2-gruppa": {
    "course": 2,
-   "sha": "28dbece12e321ca30fb927c222c6802e039d79fc556db4b1472a660a93b691ed"
+   "sha": "4805fbbec8322cc5f837d5c9bccf84905fe8453e83d0e4aea33e5f316fe7ba7f"
   },
   "2-3-gruppa": {
    "course": 2,
-   "sha": "06e3c879b1996114f2c451b56352c973f8a2ec5447aab59463c58e9762ef7851"
+   "sha": "03466f58d45f0ed30b9428256d96d05ad7df92d98d4afb1a3ad27c77faad8072"
   },
   "2-4-gruppa": {
    "course": 2,
-   "sha": "2e06bc9c61119abf10d4b103483b93888df10f0cc49567db52872d128b4b611c"
+   "sha": "1ee2ad4ac0652996946d7036f2c1eea85fd8acdc0fe4bf036beb543e8ac1cace"
   },
   "2-5-gruppa": {
    "course": 2,
-   "sha": "d31ef1b35576ca7016dd2cb7cd3769f129cc80121f82e12ef837dd8dc7411184"
+   "sha": "cb4bef9fed874c39344bcd126e2a8f84c1124bc9c3ac886aaf15511ddb7719e7"
   },
   "2-6-gruppa": {
    "course": 2,
-   "sha": "a3fb89cbf94498413ff82fc3372c870c47f84c20e18aa8832e1ede243d5e5023"
+   "sha": "b8c9d806b73a4dd85e20987509ed4cb714bdb814ff531c6e4fc160a8fc4629ab"
   },
   "2-7-gruppa": {
    "course": 2,
-   "sha": "15d623950e66c1a5bb0c2c4b017a3cb261b81bbc65e1d6ce5c1fa36de572da9e"
+   "sha": "6629ed5a8612d21c14e4fa6e686ad3e5ed8b760effc35189d62b5cd25f6841df"
   },
   "2-8-gruppa": {
    "course": 2,
-   "sha": "988e56b9e85c17281c7ef9b64f728f1247359c6388c4fe71df16d1d07295d13d"
+   "sha": "07882f413d7232240d9f6f54c15f17086b15cd6f18ab9443f9936dcb7b0456e4"
   },
   "2-9-gruppa": {
    "course": 2,
-   "sha": "423f81cbe5424715c21d795985ae7ed59d3847a19ebf81213425e7ea0d42844b"
+   "sha": "4b552e402fb64442ff84a1a7169f7693e29ecf2c551097ebd1084fca54da5890"
   },
   "2-10-gruppa": {
    "course": 2,
-   "sha": "0ad2091bb0c11d5e0cffe5e05abb1083f0b72c7a38870f1718397dcf46a5bcd9"
+   "sha": "ef84cfcf8bf17d4cbf40793c5aa9f98d6b00b5866fd4e87d528159590f6f3526"
   },
   "2-11-gruppa": {
    "course": 2,
-   "sha": "b0797caf3f8f1f803a8ecb4cccdbe792d85abaf92ffeaf1a99354f7ce3f781e4"
+   "sha": "45c45925d530d07874c05a7ff40301e432b3201397fa45300356b01b5ec7358f"
   },
   "2-12-gruppa": {
    "course": 2,
-   "sha": "dc68225ece9f8b2f33d548b990a2d98d91bedb4e5ba266de4ee41f082ea2632a"
+   "sha": "3cdf7eb6a20de39e9a3cfe32d04069556df19592aeb6fd06fa8e35ff50aac626"
   },
   "2-vf": {
    "course": 2,
@@ -102,43 +102,43 @@
   },
   "3-1-gruppa": {
    "course": 3,
-   "sha": "7dd35f94237b1f3ece8aa6a2d8635ef6a7fe0e67e6c1b453d1558614834e2297"
+   "sha": "19f4a4e72f2d075927caf3ae93fdbb7ceaf9fa1dc1fa153c1797522dc3463281"
   },
   "3-2-gruppa": {
    "course": 3,
-   "sha": "f4c2e145d5ec0b7cd65325e5edebb49eb0aa664dfd0b263332e18824c09e3c96"
+   "sha": "2eda377636c0cdf5f122fb96d38a64c9b383c794d560d626aa159e18adc73d03"
   },
   "3-3-gruppa": {
    "course": 3,
-   "sha": "e73d986ae7520a587314eaa6ef7fd1bb0299cf0005b87072ed8b991c7aab4745"
+   "sha": "21dbeb7cc4ce881a8a37a717c9903afedb1d4e1fa85a9fc34f6fb6dcf9cd50d1"
   },
   "3-4-gruppa": {
    "course": 3,
-   "sha": "dff786cb55d1d8bf66fc771d90a3d47525b1a9d043cb6be9d9ad7d0ce27d22bb"
+   "sha": "c3616b5f3f93bdab60f32ebf699344c85e7c9505fc5abec9fd6bc09e2dc406dc"
   },
   "3-5-gruppa": {
    "course": 3,
-   "sha": "cb3494d04a8c50032aa7da0d73818fc2a34af7771b1394c5942defc521c04e14"
+   "sha": "a77ffe415740ce542ed709d27e5826a8a058e9e15ac254534da9729e469c300c"
   },
   "3-6-gruppa": {
    "course": 3,
-   "sha": "9d52de3ff22563df0207fd975dba8c32da3a0e18e2b1784a92df4f9db2b8c3db"
+   "sha": "60dc9603a5ef70d238e2127f64407a44606e084bca9fdfb039ebc55cc66900d6"
   },
   "3-7-gruppa": {
    "course": 3,
-   "sha": "b362cd186c8f4433fb70378588069f3255dcf1034d0b2d9d4867c0bd13ddbd82"
+   "sha": "688541e29c30c03f27606a0300b2ab08aa1ddee926430c9f77a7f1f2ababd671"
   },
   "3-8-gruppa": {
    "course": 3,
-   "sha": "eb7fbfad98049f059f444ee8afcb6f1753cb29b8099b5a1c8009559f2c8adb11"
+   "sha": "ab8744572eacb05b2922402dfb655660884423fabb6256f2a7bc56256212155b"
   },
   "3-9-gruppa": {
    "course": 3,
-   "sha": "e8ed89c4910352b2ada324eba3d2726e505939917291b2baa39eb9ce4c3a9d7e"
+   "sha": "1c46ed9c57021375d82d67d026f543de4d35e31cc74236da6afddd5bb64fbb7a"
   },
   "3-11-gruppa": {
    "course": 3,
-   "sha": "0e0128403a54998603e72bffdce0bc1602abe5344468aa336a291a3beafc18ea"
+   "sha": "492f9148c77a9394837eb91c885220afb03dd6034a2f87ca77f019be76610300"
   },
   "3-vf": {
    "course": 3,
@@ -146,49 +146,49 @@
   },
   "4-1-gruppa": {
    "course": 4,
-   "sha": "331f195ac3dd185b469020be841d68643fb97615df35f13dc55305298fbeccb5"
+   "sha": "e24edb85128e99214566ed17af49bb1e359fb630a91cd4dcdf6ec1c334b01470"
   },
   "4-2-gruppa": {
    "course": 4,
-   "sha": "8bd08b346176669c0e8b05085925798ef34a491cce4bf63b2b396227634d998a"
+   "sha": "c3841fabc80c2cca369fd9ed896b98ba64c2b9d2ceead3c61a968d9307523f5a"
   },
   "4-3-gruppa": {
    "course": 4,
-   "sha": "2e803abff51e9e8ad704f9c666604676dda935a216ed1b234f7b6c9054898d1d"
+   "sha": "78e615ba01962c542e6821f3585236e61f6d0d5cc2ee0d004b61ae547f8e848b"
   },
   "4-4-gruppa": {
    "course": 4,
-   "sha": "62545c55734b7cf0bf0f9541163ce8d823f18d632aa85bf987ab95e6cec7548c"
+   "sha": "7ac88a9f2ecc640365ff405d8e7cffa381de4ef58f439545adfb62f576b3b576"
   },
   "4-5-gruppa": {
    "course": 4,
-   "sha": "7da204d6ba568d886a1fb63b6d467be959029ab32b3f0403e3e41083be7f32b3"
+   "sha": "eb33961b86a38d715940ee433638145771426fb518e2c2713998cd4698f543d3"
   },
   "4-6-gruppa": {
    "course": 4,
-   "sha": "648f6f8379412793e293f0474e52a61c6695ca36c1a4cc689c67ad7fe03ec937"
+   "sha": "e7117bc9de73af87e5cd99afac5c0ec155c85df842b943638587a69d9bd74823"
   },
   "4-7-gruppa": {
    "course": 4,
-   "sha": "251ced146fe065a9662f3418b6cd9df62a2b6cf3c010512c9c84a744741e4259"
+   "sha": "09a0a8bdcdf0fbdaae7a8677b6e0d81d72e184b6ccbc45b4767dadcda0ac2655"
   },
   "4-8-gruppa": {
    "course": 4,
-   "sha": "8324f8935c3a7f39a311ae69626df57a838c1a82d1bcf59c5b7240aef517b614"
+   "sha": "8ee217bcacff0a8d43dc498d3d6f99de5afaa957615b32238bde736774d96766"
   },
   "4-9-gruppa": {
    "course": 4,
-   "sha": "1f64613c462ff57306900d8fd3b9b21ec14a5e7f0325d3e4738ace3859abc4d6"
+   "sha": "68219ebc566b3753e28d9868468658e6cf17a44007c51463f36e44265b7eb379"
   },
   "4-10-gruppa": {
    "course": 4,
-   "sha": "a1c603254e1188418c6d17b7c56428a7cacfb4758ed58fad03112d8c0ab7a082"
+   "sha": "06f89458ceea20433c46a0d9bf4f9378e32b1b8d1061a5c7a8139b035641f531"
   },
   "4-vf": {
    "course": 4,
-   "sha": "f2ffb033bc2168476c9f76344058e1542757e4acec885afffb92cc3922488737"
+   "sha": "90d52b8baf02886fc082761ee15dc01fe69e7cfcc8692d0d4f55b7482de5b70f"
   }
  },
- "lastOk": "2026-12-15T05:32:30.467043+00:00",
- "lastRun": "2026-12-15T05:30:02.735455+00:00"
+ "lastOk": "2026-12-16T01:31:15.776686+00:00",
+ "lastRun": "2026-12-16T01:29:44.825868+00:00"
 }
