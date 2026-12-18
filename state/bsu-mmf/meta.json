@@ -32,9 +32,9 @@
    "course": 1,
    "sha": "136549a7f1df65c21f45fa65de61e514d2b52f65e14cd943432dad4fd90bdfb1"
   },
-  "1-9-gruppa": {
+  "1-9-gruppa-2": {
    "course": 1,
-   "sha": "144e3bc8e6eefb7b82a6a4217bebbd988348f123c8c60c753acd6a821ff9fb6e"
+   "sha": "2a08bf48339f2db365f79fe6d9b7f9bbc03f093fc323fd6993fd7aaab73457f5"
   },
   "1-10-gruppa": {
    "course": 1,
@@ -189,6 +189,6 @@
    "sha": "90d52b8baf02886fc082761ee15dc01fe69e7cfcc8692d0d4f55b7482de5b70f"
   }
  },
- "lastOk": "2026-12-17T15:41:05.241069+00:00",
- "lastRun": "2026-12-17T15:39:28.638810+00:00"
+ "lastOk": "2026-12-18T10:29:41.332636+00:00",
+ "lastRun": "2026-12-18T10:27:46.698857+00:00"
 }
