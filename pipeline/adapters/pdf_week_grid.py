@@ -336,6 +336,33 @@ def kind_of(title: str) -> tuple[str, str]:
     return title, "OTHER"
 
 
+DATED_TEST = re.compile(r"\s*(\d{1,2})[./](\d{1,2})\s*[-–—]\s*(end-of-term test|зач[её]т|экзамен)\s*", re.I)
+
+
+def dated_test(lines, start, slots):
+    """Отдельная строка даты под предметом, в графе времени только начало."""
+    marker = DATED_TEST.fullmatch(lines[-1]) if len(lines) > 1 else None
+    if not marker:
+        return []
+    day, month = int(marker[1]), int(marker[2])
+    try:
+        date(2000, month, day)
+    except ValueError:
+        return []
+    # Формат расписания требует конец. Используем только однозначный интервал этой же таблицы.
+    ends = {end for _, _, begin, end in slots if begin == start and end > start}
+    if len(ends) != 1:
+        return []
+    end = ends.pop()
+    tag = "экзамен" if marker[3].lower() == "экзамен" else "зачёт"
+    note = f"В источнике указано только начало. Окончание {end:%H:%M} рассчитано по сетке занятий."
+    entries = []
+    for title, teachers, rooms, tags, _, _, _, _, _, detail in parse_cell_clean(" ".join(lines[:-1])):
+        entries.append((title, teachers, rooms, tags + [tag], None, None, (start, end),
+                        [(day, month)], [], " ".join(filter(None, [detail, note]))))
+    return entries
+
+
 def parse_pdf(path: str, vocab: Vocabulary, single: str | None = None) -> list[Course]:
     """[single] — имя «группы» для PDF с одной колонкой (магистратура: одна программа на файл)."""
     courses: list[Course] = []
@@ -380,7 +407,7 @@ def parse_pdf(path: str, vocab: Vocabulary, single: str | None = None) -> list[C
             if not groups_x: continue
             gx0 = groups_x[0][0]
             # дни (вертикальный текст в первой колонке) и пары (время во второй)
-            days, slots = [], []
+            days, slots, starts = [], [], []
             for c, ls in cells:
                 if not ls: continue
                 if c[2] <= gx0 + 1:
@@ -388,16 +415,27 @@ def parse_pdf(path: str, vocab: Vocabulary, single: str | None = None) -> list[C
                     if d is not None and not TIME.search(" ".join(ls)): days.append((c[1], c[3], d)); continue
                     tm = TIME.search(" ".join(ls))
                     if tm and _t(tm[1], tm[2]) and _t(tm[3], tm[4]): slots.append((c[1], c[3], _t(tm[1], tm[2]), _t(tm[3], tm[4])))
+                    elif single and (at := re.fullmatch(r"(\d{1,2})[.:](\d{2})", " ".join(ls).strip())):
+                        if start := _t(at[1], at[2]):
+                            starts.append((c[1], c[3], start))
             for c, ls in cells:
                 if not ls or c[0] < gx0 - 1: continue
                 cy = (c[1] + c[3]) / 2
                 day = next((d for y0, y1, d in days if y0 - 1 <= cy <= y1 + 1), None)
                 rows = [s for s in slots if s[0] < c[3] - 1 and s[1] > c[1] + 1]
-                if day is None or not rows: continue
-                start, end = min(r[2] for r in rows), max(r[3] for r in rows)
+                if day is None: continue
+                if rows:
+                    start, end = min(r[2] for r in rows), max(r[3] for r in rows)
+                    entries = parse_cell_clean(cell_text(ls, vocab))
+                else:
+                    times = [at for top, bottom, at in starts if top <= cy <= bottom]
+                    if len(times) != 1: continue
+                    entries = dated_test(ls, times[0], slots)
+                    if not entries: continue
+                    start, end = entries[0][6]
                 covered = [g for x0, x1, g in groups_x if min(x1, c[2]) - max(x0, c[0]) > (x1 - x0) * 0.5]
                 if not covered: continue
-                for title, teachers, rooms, tags, since, until, own, only, skip, note in parse_cell_clean(cell_text(ls, vocab)):
+                for title, teachers, rooms, tags, since, until, own, only, skip, note in entries:
                     if own and own[1] is None: own = (own[0], end)          # «12.50 – …»: своё начало, конец пары
                     s, e = own or (start, end)
                     if not (s < e): s, e = start, end

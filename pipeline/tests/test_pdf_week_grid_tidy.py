@@ -37,3 +37,19 @@ def test_teachers():
     assert fix_teachers(["Пуньк о Т.Н.", "В 8 .0 С2 .", "(пр.)2 Кузьмина-Мамедова", "Чернявский АА.", "Радько А.А/Сюе Юйбо",
                          "И.В. Жилинская", "ШиловаМ.В.", "А З.АВЧ. –Е 8Т1 0- Сачава П.Д."]) == [
         "Пунько Т.Н.", "Кузьмина-Мамедова", "Чернявский А.А.", "Радько А.А.", "Сюе Юйбо", "Жилинская И.В.", "Шилова М.В.", "Сачава П.Д."]
+
+
+def test_dated_test_with_start_only():
+    from adapters.pdf_week_grid import dated_test
+
+    lines = ["Contemporary Global Studies - Karina Yarmoshuk – 1117", "23.12 - End-of-term test"]
+    start = time(13)
+    slots = [(500, 520, start, time(14, 20))]
+    entry, = dated_test(lines, start, slots)
+    assert entry[:4] == ("Contemporary Global Studies", ["Karina Yarmoshuk"], ["1117"], ["зачёт"])
+    assert entry[6:8] == ((start, time(14, 20)), [(23, 12)])
+    assert "рассчитано" in entry[9]
+    assert not dated_test(lines[:1], start, slots)
+    assert not dated_test([lines[0], "31.02 - зачёт"], start, slots)
+    assert not dated_test(lines, time(12), slots)
+    assert not dated_test(lines, start, slots + [(600, 620, start, time(14))])
