@@ -1,0 +1,81 @@
+{
+  "id": "bsu-chem",
+  "name": "БГУ · Химический факультет",
+  "adapter": "weekly_xlsx",
+  "everyHours": 1,
+  "keepDays": 150,
+  "page": "https://chemistry.bsu.by/index.php/ru/studentam/grafik-uchebnogo-protsessa/raspisanie",
+  "folders": [
+    {
+      "id": "1",
+      "courses": [
+        {
+          "id": "1",
+          "name": "1 курс",
+          "file": "1\\s+курс.*\\b\\d{1,2}\\s*нед\\..*\\.xlsx"
+        }
+      ],
+      "label": "1 курс"
+    },
+    {
+      "id": "2",
+      "courses": [
+        {
+          "id": "2",
+          "name": "2 курс",
+          "file": "2\\s+курс.*\\b\\d{1,2}\\s*нед\\..*\\.xlsx"
+        }
+      ],
+      "label": "2 курс"
+    },
+    {
+      "id": "3",
+      "courses": [
+        {
+          "id": "3",
+          "name": "3 курс",
+          "file": "3\\s+курс.*\\b\\d{1,2}\\s*нед\\..*\\.xlsx"
+        }
+      ],
+      "label": "3 курс"
+    },
+    {
+      "id": "4",
+      "courses": [
+        {
+          "id": "4",
+          "name": "4 курс",
+          "file": "4\\s+курс.*\\b\\d{1,2}\\s*нед\\..*\\.xlsx"
+        }
+      ],
+      "label": "4 курс"
+    },
+    {
+      "id": "5",
+      "courses": [
+        {
+          "id": "5",
+          "name": "5 курс",
+          "file": "5\\s+курс.*\\b\\d{1,2}\\s*нед\\..*\\.xlsx"
+        }
+      ],
+      "label": "5 курс"
+    },
+    {
+      "id": "mag",
+      "courses": [
+        {
+          "id": "mag-1",
+          "name": "Магистратура · 1 курс",
+          "file": "Магистратура\\s+химфак\\s+1\\s+курс.*\\b\\d{1,2}\\s*нед\\..*\\.xlsx"
+        },
+        {
+          "id": "mag-2",
+          "name": "Магистратура · 2 курс",
+          "file": "Магистратура\\s+химфак\\s+2\\s+курс.*\\b\\d{1,2}\\s*нед\\..*\\.xlsx"
+        }
+      ],
+      "label": "Магистранты"
+    }
+  ]
+}

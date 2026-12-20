@@ -21,6 +21,7 @@ import sys
 import time as _time
 import urllib.error
 import urllib.request
+import zipfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -825,7 +826,18 @@ def run_gsheet_term(cfg: dict, offline: bool) -> list[str]:
     return log
 
 
-ADAPTERS = {"pdf_daily_grid": run_pdf_daily, "bseu_api": run_bseu, "pdf_week_grid": run_week_grid, "html_group_table": run_html_groups, "iseu_aspx": run_iseu, "gsheet_term": run_gsheet_term}
+def run_weekly_xlsx(cfg: dict, offline: bool) -> list[str]:
+    from adapters.weekly_xlsx import update
+    try:
+        return update(cfg, ROOT, offline=offline)
+    except (OSError, ValueError, RuntimeError, zipfile.BadZipFile) as exc:
+        if offline:
+            raise
+        # Не выводим URL папок в журнал и не прерываем публикацию других вузов.
+        return [f"::warning::{cfg['id']}: не удалось обновить таблицы ({type(exc).__name__})"]
+
+
+ADAPTERS = {"pdf_daily_grid": run_pdf_daily, "bseu_api": run_bseu, "pdf_week_grid": run_week_grid, "html_group_table": run_html_groups, "iseu_aspx": run_iseu, "gsheet_term": run_gsheet_term, "weekly_xlsx": run_weekly_xlsx}
 
 
 def main():
