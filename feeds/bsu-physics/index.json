@@ -6,6 +6,11 @@
    "id": "bsu-physics/1"
   },
   {
+   "name": "2 курс",
+   "groups": 8,
+   "id": "bsu-physics/2"
+  },
+  {
    "name": "3 курс",
    "groups": 8,
    "id": "bsu-physics/3"
@@ -24,5 +29,5 @@
  "format": "soloweek-feed",
  "id": "bsu-physics",
  "version": 1,
- "updatedAt": "2026-12-28T20:01:26Z"
+ "updatedAt": "2026-12-28T20:16:29Z"
 }
