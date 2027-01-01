@@ -19,10 +19,15 @@
    "name": "4 курс",
    "groups": 7,
    "id": "bsu-physics/4"
+  },
+  {
+   "name": "5 курс",
+   "groups": 3,
+   "id": "bsu-physics/5"
   }
  ],
  "format": "soloweek-feed",
  "id": "bsu-physics",
  "version": 1,
- "updatedAt": "2027-01-01T12:41:43Z"
+ "updatedAt": "2027-01-01T12:55:48Z"
 }
